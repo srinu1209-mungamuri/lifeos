@@ -14,7 +14,7 @@ The build and lint checks passed in a cloud workspace. The dev server now starts
 - Five category cards with a picture, goal, activities and progress bar
 
 ## Decisions made with the owner
-- The owner decided to make the GitHub repository public so the site can use GitHub Pages at `https://srinu1209-mungamuri.github.io/lifeos/`. `.github/workflows/deploy.yml` builds and publishes it on every push to `master`. The owner commits and pushes changes themselves. It is not live until the owner makes the repository public, turns on Pages and pushes.
+- The owner decided to make the GitHub repository public so the site can use GitHub Pages at `https://srinu1209-mungamuri.github.io/lifeos/`. `.github/workflows/deploy.yml` builds and publishes it on every push to `master`. The owner commits and pushes changes themselves. It went live on 1 January 2027.
 - Tiles open their own pages, one category at a time, starting with Career Development: career goals, current courses and freelance projects.
 - React Router was added to move between pages; the owner agreed.
 - The sky was darkened to almost black so it is less distracting.
