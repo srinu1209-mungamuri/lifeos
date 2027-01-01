@@ -1,0 +1,32 @@
+/* Design tokens: every shared colour, size and font has one name here.
+   Change a value once and the whole site follows. */
+:root {
+  --color-background: #020307;
+  --color-sky-top: #04060e;
+  --color-sky-blue: rgb(48 84 170 / 9%);
+  --color-sky-purple: rgb(92 58 170 / 8%);
+  --color-star: #dfe6ff;
+  --color-moon: #d9dcea;
+  --color-moon-glow: rgb(170 185 235 / 35%);
+  --color-card: #2a2a2a;
+  --color-border: #383838;
+  --color-text: #ffffff;
+  --color-text-muted: #b8b8b8;
+  --color-indigo: #3827b1;
+  --color-indigo-light: #6a58e6;
+  --color-indigo-glow: rgb(106 88 230 / 35%);
+  --color-coral: #ff5261;
+  --color-track: #eeeeee;
+  --color-pill: #0a0a0a;
+
+  --radius-card: 28px;
+  --radius-pill: 999px;
+
+  --space-1: 8px;
+  --space-2: 12px;
+  --space-3: 20px;
+  --space-4: 28px;
+  --space-5: 48px;
+
+  --font-main: 'Plus Jakarta Sans Variable', 'Segoe UI', sans-serif;
+}

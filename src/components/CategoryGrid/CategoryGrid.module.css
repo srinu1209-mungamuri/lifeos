@@ -1,0 +1,39 @@
+/* Phone: one column. */
+.grid {
+  display: grid;
+  gap: var(--space-3);
+  list-style: none;
+}
+
+/* Lets a card shrink with its column instead of overflowing. */
+.item {
+  min-width: 0;
+}
+
+/* Tablet: two columns, with the last card across the full width. */
+@media (min-width: 700px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .item:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Desktop: six narrow columns. The first three cards take two each,
+   and the other two cards take three each. */
+@media (min-width: 1080px) {
+  .grid {
+    grid-template-columns: repeat(6, 1fr);
+  }
+
+  .item,
+  .item:last-child {
+    grid-column: span 3;
+  }
+
+  .item:nth-child(-n + 3) {
+    grid-column: span 2;
+  }
+}

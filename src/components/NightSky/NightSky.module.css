@@ -1,0 +1,49 @@
+/* Stays still behind everything while the page scrolls. */
+.sky {
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 70% 60% at 85% 10%, var(--color-sky-blue), transparent),
+    radial-gradient(ellipse 65% 65% at 8% 85%, var(--color-sky-purple), transparent),
+    linear-gradient(to bottom, var(--color-sky-top), var(--color-background));
+  pointer-events: none;
+}
+
+.stars {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Phone: a small moon above the date. */
+.moon {
+  position: absolute;
+  top: 14px;
+  right: var(--space-3);
+  width: 32px;
+  height: 32px;
+  fill: var(--color-moon);
+  filter: drop-shadow(0 0 10px var(--color-moon-glow));
+}
+
+/* Tablet and laptop: in the top strip, to the left of the date. */
+@media (min-width: 700px) {
+  .moon {
+    top: 44px;
+    right: calc(max(var(--space-3), (100vw - 1200px) / 2) + 220px);
+    width: 48px;
+    height: 48px;
+  }
+}
+
+/* Wide window: centred in the empty space to the right of the cards. */
+@media (min-width: 1480px) {
+  .moon {
+    top: 88px;
+    right: calc((100vw - 1200px) / 4 - 42px);
+    width: 84px;
+    height: 84px;
+  }
+}

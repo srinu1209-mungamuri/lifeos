@@ -1,0 +1,152 @@
+/* Wraps a card that opens a page, without the usual blue link style. */
+.link {
+  display: block;
+  height: 100%;
+  border-radius: var(--radius-card);
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Shows keyboard users which card is selected. */
+.link:focus-visible {
+  outline: 3px solid var(--color-indigo-light);
+  outline-offset: 4px;
+}
+
+.link .pill {
+  cursor: pointer;
+}
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-card);
+  transition:
+    transform 220ms ease-out,
+    border-color 220ms ease-out,
+    box-shadow 220ms ease-out;
+}
+
+/* Enlarges the whole card under the mouse. Touch screens skip this, because
+   a tapped card would stay enlarged. */
+@media (hover: hover) {
+  .card:hover {
+    /* Keeps the enlarged card in front of its neighbours. */
+    z-index: 1;
+    border-color: var(--color-indigo-light);
+    box-shadow: 0 12px 40px var(--color-indigo-glow);
+    transform: scale(1.03);
+  }
+}
+
+/* Desktop has room for a bigger effect. On smaller windows a card can be
+   almost as wide as the page, and would run off the edge. */
+@media (hover: hover) and (min-width: 1080px) {
+  .card:hover {
+    transform: scale(1.06);
+  }
+}
+
+.media {
+  position: relative;
+  height: 200px;
+  background: var(--color-pill);
+}
+
+/* Fades the bottom of the image into the card. */
+.media::after {
+  position: absolute;
+  inset: 65% 0 0;
+  background: linear-gradient(to bottom, transparent, var(--color-card));
+  content: '';
+}
+
+.image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-4) var(--space-4);
+}
+
+.name {
+  font-size: 1.625rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.description,
+.label {
+  color: var(--color-text-muted);
+}
+
+.label {
+  font-size: 0.8125rem;
+}
+
+.goal {
+  font-weight: 600;
+}
+
+.activities {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  list-style: none;
+}
+
+.pill {
+  padding: 5px 16px;
+  border-radius: var(--radius-pill);
+  background: var(--color-pill);
+  font-size: 0.8125rem;
+  cursor: default;
+  transition: transform 180ms ease-out;
+}
+
+/* Enlarges a tag under the mouse. "scale" does not push its neighbours around. */
+.pill:hover {
+  position: relative;
+  z-index: 1;
+  transform: scale(1.2);
+}
+
+/* Skips the gradual growing for people who ask for less motion. */
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .pill {
+    transition: none;
+  }
+}
+
+.pill:first-child {
+  background: var(--color-indigo);
+}
+
+/* Keeps progress bars lined up when cards in a row have different text. */
+.progress {
+  margin-top: auto;
+}
+
+.progressHeader {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: var(--space-1);
+}
+
+.percentage {
+  color: var(--color-coral);
+  font-weight: 700;
+}
