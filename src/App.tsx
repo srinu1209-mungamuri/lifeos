@@ -5,7 +5,8 @@ import { HomePage } from './pages/HomePage/HomePage'
 
 export default function App() {
   return (
-    <BrowserRouter>
+    // BASE_URL is "/" on this computer and "/lifeos/" on GitHub Pages.
+    <BrowserRouter basename={import.meta.env.BASE_URL}>
       {/* Outside the routes, so the same sky carries on when the page changes. */}
       <NightSky />
       <Routes>
